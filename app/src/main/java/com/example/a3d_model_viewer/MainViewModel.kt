@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.a3d_model_viewer.model.AvailableModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -13,23 +14,13 @@ import kotlinx.coroutines.flow.stateIn
 import org.json.JSONArray
 import org.json.JSONObject
 
-data class AvailableModel(
-    val assetName: String,
-    val displayName: String,
-    val categories: List<String>
-)
 
 class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _modelInstances = MutableStateFlow<List<ModelInstance>>(emptyList())
     val modelInstances: StateFlow<List<ModelInstance>> = _modelInstances.asStateFlow()
-
     private var nextId = 0
     private val sharedPrefs = application.getSharedPreferences("3d_model_viewer_prefs", Context.MODE_PRIVATE)
-
-    // Dynamic, reactive list of available models (starts with built-in asset catalog)
     private val _availableModels = MutableStateFlow<List<AvailableModel>>(emptyList())
-    val availableModels: StateFlow<List<AvailableModel>> = _availableModels.asStateFlow()
-
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery.asStateFlow()
 
@@ -73,7 +64,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             AvailableModel("rocket_bike.glb", "Rocket Bike", listOf("Premium", "Vehicles")),
             AvailableModel("datsun.glb", "Datsun 240Z", listOf("Premium", "Vehicles")),
             AvailableModel("Duck.glb", "Rubber Duck", listOf("Free")),
-            AvailableModel("ship_in_a_bottle.glb", "Ship in a Bottle", listOf("Premium", "Architecture")),
+            AvailableModel(
+                "ship_in_a_bottle.glb",
+                "Ship in a Bottle",
+                listOf("Premium", "Architecture")
+            ),
             AvailableModel("DamagedHelmet.glb", "Sci-Fi Helmet", listOf("Premium", "Architecture")),
             AvailableModel("Avocado.glb", "Avocado", listOf("Free")),
             AvailableModel("Box.glb", "Standard Box", listOf("Free", "Architecture"))

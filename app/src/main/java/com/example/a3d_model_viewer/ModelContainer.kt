@@ -120,8 +120,8 @@ fun ModelContainer(
                     .fillMaxSize()
                     .pointerInput(Unit) {
                         detectTransformGestures { centroid, pan, zoom, rotation ->
-                            val newWidth = (currentModel.width * zoom).coerceIn(150f, 1200f)
-                            val newHeight = (currentModel.height * zoom).coerceIn(150f, 1200f)
+                            val newWidth = (currentModel.width * zoom).coerceIn(140f, 1200f)
+                            val newHeight = (currentModel.height * zoom).coerceIn(140f, 1200f)
                             val newX = currentModel.x + pan.x
                             val newY = currentModel.y + pan.y
                             currentOnModelChange(
